@@ -77,6 +77,16 @@ namespace Ogre
         }
     }
     //---------------------------------------------------------------------
+    void D3D11Texture::getCustomAttribute(const String& name, void* pData)
+    {
+        if (name == "D3D11TEXTURE2D" || name == "D3D11TEXTURE")
+        {
+            *reinterpret_cast<ID3D11Texture2D**>(pData) = mp2DTex.Get();
+            return;
+        }
+        Texture::getCustomAttribute(name, pData);
+    }
+    //---------------------------------------------------------------------
     void D3D11Texture::copyToTexture(TexturePtr& target)
     {
         // check if this & target are the same format and type

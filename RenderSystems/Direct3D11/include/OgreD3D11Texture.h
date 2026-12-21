@@ -53,6 +53,9 @@ namespace Ogre {
 		/// overridden from Texture
 		void copyToTexture(TexturePtr& target);
 
+		/// overridden from Texture: "D3D11TEXTURE2D" returns the native ID3D11Texture2D*
+		void getCustomAttribute(const String& name, void* pData) override;
+
 		ID3D11Resource *getTextureResource() { assert(mpTex); return mpTex.Get(); }
 		/// retrieves a pointer to the actual texture
 		ID3D11ShaderResourceView *getSrvView() { assert(mpShaderResourceView); return mpShaderResourceView.Get(); }
